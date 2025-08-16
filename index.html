@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzaria Online</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 20px; 
+      background: #fff7f0; 
+    }
+    h1 { 
+      text-align: center; 
+    }
+    .card { 
+      background: white; 
+      padding: 15px; 
+      margin: 10px auto; 
+      max-width: 400px; 
+      border-radius: 10px; 
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    label { 
+      display: block; 
+      margin: 8px 0; 
+    }
+    input, select { 
+      width: 100%; 
+      padding: 8px; 
+      margin-top: 5px; 
+      border: 1px solid #ccc; 
+      border-radius: 5px; 
+    }
+    button { 
+      background: green; 
+      color: white; 
+      border: none; 
+      padding: 12px; 
+      width: 100%; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-size: 16px;
+      margin-top: 15px;
+    }
+    button:hover { 
+      background: darkgreen; 
+    }
+  </style>
+</head>
+<body>
+  <h1>🍕 Pizzaria Online</h1>
+
+  <div class="card">
+    <h2>Monte sua pizza</h2>
+
+    <label>Nome:
+      <input type="text" id="nome" placeholder="Digite seu nome">
+    </label>
+
+    <label>Endereço:
+      <input type="text" id="endereco" placeholder="Rua, número, bairro">
+    </label>
+
+    <label>Sabor:
+      <select id="sabor">
+        <option>Calabresa</option>
+        <option>Mussarela</option>
+        <option>Frango com Catupiry</option>
+        <option>Portuguesa</option>
+      </select>
+    </label>
+
+    <label>Tamanho:
+      <select id="tamanho">
+        <option>Pequena</option>
+        <option>Média</option>
+        <option>Grande</option>
+      </select>
+    </label>
+
+    <label>Bebida:
+      <select id="bebida">
+        <option>Nenhuma</option>
+        <option>Coca-Cola</option>
+        <option>Guaraná</option>
+        <option>Suco</option>
+      </select>
+    </label>
+
+    <button onclick="finalizarPedido()">Finalizar Pedido</button>
+  </div>
+
+  <script>
+    function finalizarPedido() {
+      let nome = document.getElementById("nome").value;
+      let endereco = document.getElementById("endereco").value;
+      let sabor = document.getElementById("sabor").value;
+      let tamanho = document.getElementById("tamanho").value;
+      let bebida = document.getElementById("bebida").value;
+
+      if(nome.trim() === "" || endereco.trim() === ""){
+        alert("Por favor, preencha nome e endereço!");
+        return;
+      }
+
+      let pedido = `🍕 *Novo Pedido de Pizza*%0A%0A👤 Nome: ${nome}%0A📍 Endereço: ${endereco}%0A%0A- Sabor: ${sabor}%0A- Tamanho: ${tamanho}%0A- Bebida: ${bebida}`;
+      
+      // Coloque aqui o número do WhatsApp da pizzaria (com DDI +55 e DDD)
+      let numeroWhatsApp = "5519994394226";  
+
+      let url = `https://wa.me/${numeroWhatsApp}?text=${pedido}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
